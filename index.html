@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radio</title>
+    <title>FM Digital Affection Tuner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,20 +12,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;500;700&family=Pacifico&family=Orbitron:wght@500&display=swap" rel="stylesheet">
     
     <style>
-        .nav-panel, #mainContent, #navToggleIcon, #navToggleX {
-            transition: all 0.3s ease-in-out;
-        }
-        #mainContent, .nav-panel {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        #mainContent::-webkit-scrollbar,
-        .nav-panel::-webkit-scrollbar {
-            display: none;
-        }
-        .festive-text {
-            font-family: 'Gochi Hand', cursive;
-        }
         body {
             background-color: #0b021d; 
             background-image: 
@@ -34,25 +21,17 @@
             background-size: 50px 50px, 50px 50px, auto;
             font-family: 'Inter', sans-serif;
             color: white;
-            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
         }
         h1, h2, h3 {
             font-family: 'Pacifico', cursive;
         }
         button {
             user-select: none;
-        }
-        #mainContent {
-            position: absolute;
-            inset: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding-top: 7rem;
-            padding-left: 1.5rem;
-            padding-right: 1.5rem;
-            overflow-y: auto;
         }
 
         .neon-container {
@@ -148,78 +127,74 @@
             background: rgba(0, 0, 0, 0.8);
             border: 2px solid #00ffff;
             box-shadow: 0 0 10px #00ffff;
-            min-height: 280px;
         }
     </style>
 </head>
-<body class="antialiased overflow-hidden text-white">
+<body class="antialiased text-white">
 
+    <div id="radio-container" class="neon-container w-full max-w-2xl p-6 sm:p-8 rounded-3xl flex flex-col items-center space-y-6">
 
-    <div id="mainContent">
-        <div id="radio-container" class="neon-container w-full max-w-2xl p-6 sm:p-8 rounded-3xl flex flex-col items-center space-y-6">
+        <h1 class="text-3xl font-bold text-pink-500 tracking-widest text-glow">
+            FM Digital Affection
+        </h1>
+        <p class="text-xs text-indigo-300">EST. 1984 :: LOVE FREQUENCY EMITTER</p>
 
-            <h1 class="text-3xl font-bold text-pink-500 tracking-widest text-glow">
-                FM Digital Affection
-            </h1>
-            <p class="text-xs text-indigo-300">EST. 1984 :: LOVE FREQUENCY EMITTER</p>
-
-            <div class="text-center w-full mt-4 mb-4">
-                <span class="text-xl text-indigo-300">TUNE: </span>
-                <span id="frequency-display" class="text-7xl text-white font-bold tracking-widest font-orbitron text-glow">90.00</span>
-                <span class="text-xl text-indigo-300">MHz</span>
-            </div>
-
-            <div id="tuner-scale-container" class="w-full relative tuner-bar rounded-lg overflow-hidden p-2">
-                
-                <div id="needle" class="needle-indicator top-0 left-0" style="left: 0;"></div>
-
-                <div class="absolute inset-0 text-xs pointer-events-none">
-                    
-                    <div class="freq-tick" style="left: 0%; transform: none;">
-                        <span class="freq-tick-label" style="transform: translateX(0);">90.0</span>
-                    </div>
-                    <div class="freq-tick" style="left: 25%;">
-                        <span class="freq-tick-label">95.0</span>
-                    </div>
-                    <div class="freq-tick" style="left: 50%;">
-                        <span class="freq-tick-label">100.0</span>
-                    </div>
-                    <div class="freq-tick" style="left: 75%;">
-                        <span class="freq-tick-label">105.0</span>
-                    </div>
-                    <div class="freq-tick" style="left: 100%; transform: none;">
-                        <span class="freq-tick-label" style="transform: translateX(-100%);">110.0</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="w-full flex items-center space-x-4 pt-4">
-
-                <button id="step-down" class="glass-container flex-shrink-0 w-20 h-20 rounded-full flex flex-col items-center justify-center text-lg font-bold transition duration-150 bg-pink-700/30 hover:bg-pink-500/50 border-2 border-pink-700 hover:border-pink-300 hover:shadow-[0_0_15px_rgba(236,72,153,0.8)]">
-                    <span class="text-2xl text-pink-300">−</span>
-                    <span class="text-xs text-pink-400">0.01</span>
-                </button>
-                
-                <input type="range" id="fine-tuner-slider" min="9000" max="11000" value="9000" step="1" class="custom-range flex-grow">
-
-                <button id="step-up" class="glass-container flex-shrink-0 w-20 h-20 rounded-full flex flex-col items-center justify-center text-lg font-bold transition duration-150 bg-cyan-700/30 hover:bg-cyan-500/50 border-2 border-cyan-700 hover:border-cyan-300 hover:shadow-[0_0_15px_rgba(34,211,238,0.8)]">
-                    <span class="text-2xl text-cyan-300">+</span>
-                    <span class="text-xs text-cyan-400">0.01</span>
-                </button>
-            </div>
-            
-            <div id="pickup-line-output-container" class="w-full p-5 rounded-xl mt-6 h-40 flex flex-col justify-center border-2 border-cyan-400">
-                <p class="text-cyan-200 text-sm italic mb-2 text-center">-- A F F E C T I O N :: B R O A D C A S T --</p>
-                <div id="pickup-line-output" class="text-xl text-green-300 font-semibold text-center flex items-center justify-center h-full p-2 font-mono" style="text-shadow: 0 0 3px #00ff00;">
-                    <span class="text-slate-400 font-inter" style="text-shadow: none;">[SIGNAL AWAITING LOCK]</span>
-                </div>
-            </div>
-
-            <p class="text-xs text-indigo-400 pt-4">
-                (DRAG the bar or USE the buttons/slider to find the perfect connection.)
-            </p>
-
+        <div class="text-center w-full mt-4 mb-4">
+            <span class="text-xl text-indigo-300">TUNE: </span>
+            <span id="frequency-display" class="text-7xl text-white font-bold tracking-widest font-orbitron text-glow">90.00</span>
+            <span class="text-xl text-indigo-300">MHz</span>
         </div>
+
+        <div id="tuner-scale-container" class="w-full relative tuner-bar rounded-lg overflow-hidden p-2">
+            
+            <div id="needle" class="needle-indicator top-0 left-0" style="left: 0;"></div>
+
+            <div class="absolute inset-0 text-xs pointer-events-none">
+                
+                <div class="freq-tick" style="left: 0%; transform: none;">
+                    <span class="freq-tick-label" style="transform: translateX(0);">90.0</span>
+                </div>
+                <div class="freq-tick" style="left: 25%;">
+                    <span class="freq-tick-label">95.0</span>
+                </div>
+                <div class="freq-tick" style="left: 50%;">
+                    <span class="freq-tick-label">100.0</span>
+                </div>
+                <div class="freq-tick" style="left: 75%;">
+                    <span class="freq-tick-label">105.0</span>
+                </div>
+                <div class="freq-tick" style="left: 100%; transform: none;">
+                    <span class="freq-tick-label" style="transform: translateX(-100%);">110.0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full flex items-center space-x-4 pt-4">
+
+            <button id="step-down" class="glass-container flex-shrink-0 w-20 h-20 rounded-full flex flex-col items-center justify-center text-lg font-bold transition duration-150 bg-pink-700/30 hover:bg-pink-500/50 border-2 border-pink-700 hover:border-pink-300 hover:shadow-[0_0_15px_rgba(236,72,153,0.8)]">
+                <span class="text-2xl text-pink-300">−</span>
+                <span class="text-xs text-pink-400">0.01</span>
+            </button>
+            
+            <input type="range" id="fine-tuner-slider" min="9000" max="11000" value="9000" step="1" class="custom-range flex-grow">
+
+            <button id="step-up" class="glass-container flex-shrink-0 w-20 h-20 rounded-full flex flex-col items-center justify-center text-lg font-bold transition duration-150 bg-cyan-700/30 hover:bg-cyan-500/50 border-2 border-cyan-700 hover:border-cyan-300 hover:shadow-[0_0_15px_rgba(34,211,238,0.8)]">
+                <span class="text-2xl text-cyan-300">+</span>
+                <span class="text-xs text-cyan-400">0.01</span>
+            </button>
+        </div>
+        
+        <div id="pickup-line-output-container" class="w-full p-5 rounded-xl mt-6 h-40 flex flex-col justify-center border-2 border-cyan-400">
+            <p class="text-cyan-200 text-sm italic mb-2 text-center">-- A F F E C T I O N :: B R O A D C A S T --</p>
+            <div id="pickup-line-output" class="text-xl text-green-300 font-semibold text-center flex items-center justify-center h-full p-2 font-mono" style="text-shadow: 0 0 3px #00ff00;">
+                <span class="text-slate-400 font-inter" style="text-shadow: none;">[SIGNAL AWAITING LOCK]</span>
+            </div>
+        </div>
+
+        <p class="text-xs text-indigo-400 pt-4">
+            (DRAG the bar or USE the buttons/slider to find the perfect connection.)
+        </p>
+
     </div>
 
     
@@ -246,8 +221,8 @@
         
         let allPickupLines = [];
 
-const pickupLineTemplates = [
-    "Are you a Wi-Fi signal? Because I'm really feeling a connection.",
+        const pickupLineTemplates = [
+"Are you a Wi-Fi signal? Because I'm really feeling a connection.",
     "If you were a function, you'd be sine squared, because you're flawlessly smooth.",
     "My heart is a fixed point. It only revolves around you.",
     "I'm writing a paper on the finer things in life, and I was wondering if I could interview you.",
@@ -2247,10 +2222,9 @@ const pickupLineTemplates = [
     "Your aura is emitting a perfect, stable frequency.",
     "I'm feeling a lossless compression of distance between us.",
     "You just reset my high score.",
-    "Are you a Wi-Fi signal? Because I'm really feeling a connection.",
-];
+    "Are you a Wi-Fi signal? Because I'm really feeling a connection.",        ];
 
-function toFreq(index) {
+        function toFreq(index) {
             const freq = (MIN_FREQ_RAW + index) / 100;
             return freq.toFixed(2);
         }
@@ -2384,84 +2358,10 @@ function toFreq(index) {
         document.addEventListener('touchend', stopTuning);
         document.addEventListener('touchcancel', stopTuning);
 
-        
-        const navLinks = document.querySelectorAll('.nav-panel .nav-link');
-        const mainContent = document.getElementById('mainContent');
-        const topNav = document.getElementById('topNav');
-        const bottomNav = document.getElementById('bottomNav');
-        const leftNav = document.getElementById('leftNav');
-        const rightNav = document.getElementById('rightNav');
-        const navToggle = document.getElementById('navToggle');
-        const navToggleIcon = document.getElementById('navToggleIcon');
-        const navToggleX = document.getElementById('navToggleX');
-
-        let areNavsOpen = false;
-        
-        function openAllNavs() {
-            topNav.classList.remove('-translate-y-full');
-            bottomNav.classList.remove('translate-y-full');
-            leftNav.classList.remove('-translate-x-full');
-            rightNav.classList.remove('translate-x-full');
-            
-            mainContent.classList.add('pt-16', 'pb-16', 'pl-20', 'pr-20'); 
-            mainContent.classList.remove('pt-28');
-            
-            navToggleIcon.classList.add('hidden');
-            navToggleX.classList.remove('hidden');
-            areNavsOpen = true;
-        }
-
-        function closeAllNavs() {
-            topNav.classList.add('-translate-y-full');
-            bottomNav.classList.add('translate-y-full');
-            leftNav.classList.add('-translate-x-full');
-            rightNav.classList.add('translate-x-full');
-            
-            mainContent.classList.remove('pt-16', 'pb-16', 'pl-20', 'pr-20');
-            mainContent.classList.add('pt-28');
-            
-            navToggleIcon.classList.remove('hidden');
-            navToggleX.classList.add('hidden');
-            areNavsOpen = false;
-        }
-
-        function toggleAllNavs() {
-            if (areNavsOpen) {
-                closeAllNavs();
-            } else {
-                openAllNavs();
-            }
-        }
-
-        navToggle.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-            toggleAllNavs();
-        });
-        
-        mainContent.addEventListener('click', () => {
-            if (areNavsOpen) {
-                closeAllNavs();
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                const targetHref = e.currentTarget.getAttribute('href');
-                if (targetHref.startsWith('#')) {
-                    e.preventDefault(); 
-                }
-
-                if (areNavsOpen) {
-                    setTimeout(closeAllNavs, 100); 
-                }
-            });
-        });
-
         window.onload = () => {
             generateAllLines(); 
             updateRadio(MIN_FREQ_RAW);
         };
     </script>
 </body>
-
 </html>
